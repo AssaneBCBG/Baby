@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour toi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: Arial;
+}
+
+/* cœur qui bat */
+#ui {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.love {
+  position: absolute;
+  animation: float 6s infinite ease-in-out;
+}
+
+.love_word {
+  color: #ff4da6;
+  font-size: 14px;
+  text-shadow: 0 0 12px white, 0 0 20px #ff4da6;
+}
+
+/* flottement */
+@keyframes float {
+  0%   { transform: translate(0px, 0px); }
+  50%  { transform: translate(10px, -30px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+/* bouton */
+.buttons {
+  position: absolute;
+  bottom: 60px;
+  width: 100%;
+  text-align: center;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4da6;
+  color: white;
+}
+
+#no {
+  background: white;
+  color: black;
+  position: absolute;
+}
+
+/* particules */
+.particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: pink;
+  border-radius: 50%;
+  animation: rise 5s linear infinite;
+}
+
+@keyframes rise {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="ui"></div>
+
+<div class="buttons">
+  <button id="yes">Oui 💖</button>
+  <button id="no">Non 😅</button>
+</div>
+
+<script>
+const ui = document.getElementById("ui");
+
+// ❤️ créer cœur
+let n = 250;
+
+for (let i = 0; i < n; i++) {
+
+  let t = (Math.PI * 2 * i) / n;
+
+  let x = 16 * Math.pow(Math.sin(t), 3);
+  let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+  let love = document.createElement("div");
+  love.className = "love";
+
+  love.innerHTML = `<div class="love_word">I Love You ❤️</div>`;
+
+  love.style.left = (window.innerWidth/2 + x * 18) + "px";
+  love.style.top = (window.innerHeight/2 + y * 18) + "px";
+
+  love.style.animationDuration = (4 + Math.random()*4) + "s";
+
+  ui.appendChild(love);
+}
+
+// ✨ particules
+for (let i = 0; i < 50; i++) {
+  let p = document.createElement("div");
+  p.className = "particle";
+
+  p.style.left = Math.random() * window.innerWidth + "px";
+  p.style.top = window.innerHeight + "px";
+  p.style.animationDuration = (3 + Math.random()*5) + "s";
+
+  document.body.appendChild(p);
+}
+
+// 😈 bouton NON fuit
+let no = document.getElementById("no");
+
+no.addEventListener("mouseover", () => {
+  no.style.left = Math.random() * window.innerWidth + "px";
+  no.style.top = Math.random() * window.innerHeight + "px";
+});
+
+// 💖 bouton OUI
+document.getElementById("yes").onclick = () => {
+  alert("Je savais 😍❤️");
+};
+</script>
+
+</body>
+</html>
